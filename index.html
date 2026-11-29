@@ -220,7 +220,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 
 /* ── Mobile: smaller hero title + tighter gap after pricing ── */
 @media(max-width:900px){
- .hero-title{font-size:clamp(28px,8.8vw,34px);line-height:1.18;margin-bottom:14px}
+ .hero-title{font-size:clamp(18px,5.7vw,34px);line-height:1.25;margin-bottom:14px}
  .hero-sub{font-size:17px;max-width:none;margin-bottom:24px}
  #harga{padding-bottom:20px}
  #harga + .section{padding-top:24px}
@@ -251,7 +251,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  0%{box-shadow:0 0 0 0 rgba(123,107,176,.95),0 0 0 0 rgba(155,140,201,.7);border-color:#7b6bb0}
  50%{box-shadow:0 0 0 10px rgba(123,107,176,.35),0 0 0 4px rgba(155,140,201,.5);border-color:#b6a8e0}
  100%{box-shadow:0 0 0 22px rgba(123,107,176,0),0 0 0 12px rgba(155,140,201,0);border-color:#7b6bb0}}
-.pk-sheet.pk-shoe{background:linear-gradient(to bottom,rgba(255,255,255,.7) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.94) 100%),url('shoe-care.jpg') center top/cover no-repeat,var(--card)}
+.pk-sheet.pk-shoe{background:linear-gradient(to bottom,rgba(255,255,255,.58) 0%,rgba(255,255,255,.78) 45%,rgba(255,255,255,.9) 100%),url('shoe-care.jpg') center top/cover no-repeat,var(--card)}
 .pk-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(59,47,99,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .pk-modal.open{display:flex}
 .pk-sheet{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--card);border-radius:24px;padding:28px 24px 28px;box-shadow:0 20px 50px #3b2f6355;animation:pkPop .25s ease}
@@ -264,7 +264,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .paket-grid,.paket-grid-bottom{grid-template-columns:1fr 1fr;gap:12px}
  .paket-grid{margin-bottom:12px}
  .paket-grid-bottom{max-width:none}
- #harga .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #harga .wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,1fr);gap:12px}
  #harga .wrap>.reveal{grid-column:1/-1}
  #harga .sec-desc{margin-bottom:24px}
  .paket-grid,.paket-grid-bottom{display:contents}
