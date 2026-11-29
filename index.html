@@ -17,10 +17,10 @@
 <meta name="description" content="Premium express laundry in South Bali, ready in as fast as 2 hours. Open 24/7 with free delivery in Jimbaran, Nusa Dua, Uluwatu &amp; Ungasan.">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#3b2f63;--muted:#6b6485;--pri:#9b8cc9;--pri-d:#7b6bb0;--pale:#ece6f7;--bg:#fcf8f6;--card:#fff;--yel:#fbdc8a;--wa:#25d366;--line:rgba(123,107,176,.18);--max:1120px;--py:84px;--f:'Outfit',system-ui,sans-serif}
+:root{--ink:#3b2f63;--muted:#6b6485;--pri:#9b8cc9;--pri-d:#7b6bb0;--pale:#ece6f7;--bg:#fcf8f6;--card:#fff;--yel:#fbdc8a;--wa:#25d366;--line:rgba(123,107,176,.18);--max:1120px;--py:84px;--f:'Poppins',system-ui,sans-serif}
 html{scroll-behavior:smooth}
 body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
@@ -51,6 +51,9 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 @keyframes wp{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 15px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
 /* hero */
 .hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;max-width:var(--max);margin:0 auto;padding:110px 24px 70px;position:relative}
+.hero-rating{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500;margin-bottom:12px}
+.hero-rating b{font-weight:700}
+.hero-rating .tp-star{width:16px;height:16px;fill:#00b67a;flex:none}
 .hero-eyebrow{display:inline-block;background:var(--yel);color:#3b2f63;font-weight:600;font-size:13px;padding:6px 16px;border-radius:99px;margin-bottom:18px}
 .hero-title{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px}
 .hero-sub{color:var(--muted);font-size:18px;max-width:480px;margin-bottom:28px}
@@ -197,6 +200,14 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
   -webkit-mask-image:none;mask-image:none}
  .hero-main{padding-top:290px}
 }
+
+/* ── Mobile v5: photo fades out smoothly at the bottom (no visible edge line) ── */
+@media(max-width:900px){
+ .hero-art{
+  background:linear-gradient(to bottom,rgba(252,248,246,0) 0%,rgba(252,248,246,0) 55%,rgba(252,248,246,.6) 85%,rgba(252,248,246,0) 100%),url('hero-bg1.png') 70% 12%/auto 540px no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}
+}
 </style>
 </head>
 <body>
@@ -239,7 +250,8 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
   <section class="hero" id="home">
     
 
-    <div class="hero-main"><p class="hero-eyebrow" data-i18n="hero_eyebrow">Eco Premium Laundry</p>
+    <div class="hero-main"><div class="hero-rating"><b>4.8</b><svg class="tp-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.2 7.9.7-6 5.2 1.8 7.6L12 18l-6.8 4.2 1.8-7.6-6-5.2 7.9-.7z"/></svg><span data-i18n="hero_rating">on Trustpilot · 300+ Reviews</span></div>
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Eco Premium Laundry</p>
 
     <h1 class="hero-title" data-i18n="hero_title">
       24 Hour Express<br>Laundry, Ready Anytime You Are.
@@ -697,6 +709,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         nav_areas: "Areas",
         nav_reviews: "Reviews",
         nav_cta: "Order Now",
+        hero_rating: "on Trustpilot · 300+ Reviews",
         hero_eyebrow: "Eco Premium Laundry",
         hero_title: "24 Hour Express<br>Laundry, Ready Anytime You Are.",
         hero_sub: "Laundry service with scheduled pickup, careful washing, and delivery arranged at a time confirmed with you.",
@@ -806,6 +819,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         nav_areas: "Area",
         nav_reviews: "Ulasan",
         nav_cta: "Pesan Sekarang",
+        hero_rating: "di Trustpilot · 300+ Ulasan",
         hero_eyebrow: "Laundry Eco Premium",
         hero_title: "Laundry Express 24 Jam,<br>Siap Kapanpun Anda Butuhkan.",
         hero_sub: "Layanan laundry dengan penjemputan terjadwal, proses pencucian yang teliti, dan pengantaran sesuai waktu yang dikonfirmasi bersama.",
