@@ -55,7 +55,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 .hero-rating b{font-weight:700}
 .hero-rating .tp-star{width:16px;height:16px;fill:#00b67a;flex:none}
 .hero-eyebrow{display:inline-block;background:var(--yel);color:#3b2f63;font-weight:600;font-size:13px;padding:6px 16px;border-radius:99px;margin-bottom:18px}
-.hero-title{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.1;margin-bottom:16px}
+.hero-title{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px}
 .hero-sub{color:var(--muted);font-size:18px;max-width:480px;margin-bottom:28px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .hero-areas{display:flex;gap:8px;flex-wrap:wrap}
@@ -208,6 +208,52 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}
 }
+
+/* ── Tighter spacing between hero and pricing (less blank space) ── */
+.hero{padding-bottom:24px}
+#harga{padding-top:36px}
+@media(min-width:901px){.hero{min-height:min(100vh,760px)}}
+
+/* ── Pricing popup (mobile): compact cards + details sheet ── */
+.paket-more,.paket-min{display:none}
+@keyframes pkPulse{
+ 0%{box-shadow:0 0 0 0 rgba(123,107,176,.95),0 0 0 0 rgba(155,140,201,.7);border-color:#7b6bb0}
+ 50%{box-shadow:0 0 0 10px rgba(123,107,176,.35),0 0 0 4px rgba(155,140,201,.5);border-color:#b6a8e0}
+ 100%{box-shadow:0 0 0 22px rgba(123,107,176,0),0 0 0 12px rgba(155,140,201,0);border-color:#7b6bb0}}
+.pk-sheet.pk-shoe{background:linear-gradient(to bottom,rgba(255,255,255,.7) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.94) 100%),url('shoe-care.jpg') center top/cover no-repeat,var(--card)}
+.pk-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(59,47,99,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pk-modal.open{display:flex}
+.pk-sheet{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--card);border-radius:24px;padding:28px 24px 28px;box-shadow:0 20px 50px #3b2f6355;animation:pkPop .25s ease}
+@keyframes pkPop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.pk-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--pale);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.pk-sheet .paket-name{padding-right:40px}
+.pk-sheet .paket-price{margin-top:4px}
+.pk-sheet .btn-order-paket{background:var(--yel);color:#3b2f63}
+@media(max-width:900px){
+ .paket-grid,.paket-grid-bottom{grid-template-columns:1fr 1fr;gap:12px}
+ .paket-grid{margin-bottom:12px}
+ .paket-grid-bottom{max-width:none}
+ #harga .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #harga .wrap>.reveal{grid-column:1/-1}
+ #harga .sec-desc{margin-bottom:24px}
+ .paket-grid,.paket-grid-bottom{display:contents}
+ #harga .paket-grid-bottom>.paket:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+ .paket{padding:18px 12px;border-radius:20px;gap:8px;cursor:pointer;justify-content:center;align-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+ .paket .paket-desc,.paket .paket-service,.paket .paket-lbs,.paket .p-line,.paket .paket-bullets,.paket .paket-note,.paket .btn-order-paket{display:none}
+ .paket .paket-name{font-size:16px;margin-bottom:2px}
+ .paket .paket-price{font-size:20px}
+ .paket .paket-price small{font-size:12px}
+ .paket .paket-badge{margin-bottom:8px;font-size:10px;padding:3px 10px}
+ .split-img-wrap{order:-1}
+ .split-sec{gap:28px}
+ .paket-more{display:block;font-size:12px;font-weight:600;color:var(--pri-d)}
+ .paket-min{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:-2px}
+ /* Most Popular card: white, purple border with a soft pulsing ring */
+ .paket.best{position:relative;z-index:1;background:#fff!important;border:2px solid var(--pri)!important;animation:pkPulse 1.4s ease-out infinite!important}
+ .paket.best .paket-name{color:var(--ink)!important}
+ .paket.best .paket-price,.paket.best .paket-more{color:var(--pri-d)!important}
+ .paket.best .paket-price small,.paket.best .paket-min{color:var(--muted)!important}
+}
 </style>
 </head>
 <body>
@@ -312,6 +358,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
           </div>
           <div>
             <div class="paket-price">Rp 60.000 <small data-i18n="per_kg">/ kg</small></div>
+            <div class="paket-min">Min. 2 kg</div>
             <div class="paket-lbs">(≈ 2.2 lbs)</div>
             <div class="p-line"></div>
             <ul class="paket-bullets">
@@ -333,6 +380,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
           </div>
           <div>
             <div class="paket-price">Rp 50.000 <small data-i18n="per_kg">/ kg</small></div>
+            <div class="paket-min">Min. 2.2 kg</div>
             <div class="paket-lbs">(≈ 2.2 lbs)</div>
             <div class="p-line"></div>
             <ul class="paket-bullets">
@@ -354,6 +402,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
           </div>
           <div>
             <div class="paket-price">Rp 40.000 <small data-i18n="per_kg">/ kg</small></div>
+            <div class="paket-min">Min. 3 kg</div>
             <div class="paket-lbs">(≈ 2.2 lbs)</div>
             <div class="p-line"></div>
             <ul class="paket-bullets">
@@ -380,6 +429,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
           </div>
           <div>
             <div class="paket-price">Rp 30.000 <small data-i18n="per_kg">/ kg</small></div>
+            <div class="paket-min">Min. 3.9 kg</div>
             <div class="paket-lbs">(≈ 2.2 lbs)</div>
             <div class="p-line"></div>
             <ul class="paket-bullets">
@@ -394,7 +444,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         </div>
 
         <!-- 5. Premium Shoe Care -->
-        <div class="paket reveal in">
+        <div class="paket reveal in" data-popup="shoe">
           <div>
             <div class="paket-name" data-i18n="pkg4_name">Premium Shoe Care</div>
             <div class="paket-service" data-i18n="pkg4_time">Shoe Clean 6–12 Hour</div>
@@ -698,6 +748,14 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
     </div>
   </footer>
 
+  <!-- Pricing details popup (used on mobile) -->
+  <div class="pk-modal" id="pk-modal" aria-hidden="true">
+    <div class="pk-sheet" role="dialog" aria-modal="true">
+      <button type="button" class="pk-close" id="pk-close" aria-label="Close">&times;</button>
+      <div id="pk-body"></div>
+    </div>
+  </div>
+
   <!-- ═══════════════ SCRIPT TRANSLATION & REVIEWS ═══════════════ -->
   <script>
     const translations = {
@@ -752,6 +810,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         per_pair: "/ Pair",
         order_btn: "Order This Package",
         order_service_btn: "Order This Service",
+        more_details: "Details ›",
 
         /* 03 · DETERGENT & FABRIC CARE */
         care_eyebrow: "Detergent & Fabric Care",
@@ -862,6 +921,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         per_pair: "/ Pasang",
         order_btn: "Order Paket Ini",
         order_service_btn: "Order Layanan Ini",
+        more_details: "Detail ›",
 
         /* 03 · DETERGENT & FABRIC CARE */
         care_eyebrow: "Deterjen & Perawatan Kain",
@@ -1011,7 +1071,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       dotsContainer.appendChild(dot);
     });
 
-    const dots = document.querySelectorAll(".dot");
+    const dots = document.querySelectorAll("#dots-container .dot");
 
     function showReview(index) {
       currentIndex = index;
@@ -1036,6 +1096,43 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       if (!a || typeof gtag !== 'function') return;
       gtag('event', 'conversion', { 'send_to': GADS_CONVERSION });
     });
+
+    // Pricing popup (mobile): tap a card to see its full details
+    document.querySelectorAll('.paket').forEach(p => {
+      const s = document.createElement('span');
+      s.className = 'paket-more';
+      s.setAttribute('data-i18n', 'more_details');
+      s.textContent = 'Details ›';
+      p.appendChild(s);
+    });
+    const pkModal = document.getElementById('pk-modal');
+    const pkBody = document.getElementById('pk-body');
+    function openPkModal(card) {
+      pkBody.innerHTML = '';
+      ['.paket-badge', '.paket-name', '.paket-service', '.paket-desc', '.paket-price', '.paket-lbs', '.p-line', '.paket-bullets', '.paket-note', '.btn-order-paket'].forEach(sel => {
+        const el = card.querySelector(sel);
+        if (el) pkBody.appendChild(el.cloneNode(true));
+      });
+      pkModal.querySelector('.pk-sheet').classList.toggle('pk-shoe', card.dataset.popup === 'shoe');
+      pkModal.classList.add('open');
+      pkModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePkModal() {
+      pkModal.classList.remove('open');
+      pkModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.paket').forEach(card => {
+      card.addEventListener('click', e => {
+        if (!window.matchMedia('(max-width:900px)').matches) return;
+        if (e.target.closest('a')) return;
+        openPkModal(card);
+      });
+    });
+    document.getElementById('pk-close').addEventListener('click', closePkModal);
+    pkModal.addEventListener('click', e => { if (e.target === pkModal) closePkModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePkModal(); });
 
     setLanguage('en');
     showReview(0);
