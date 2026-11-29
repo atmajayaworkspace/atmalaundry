@@ -218,6 +218,14 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .hero-main{padding-top:240px}
 }
 
+/* ── Mobile: smaller hero title + tighter gap after pricing ── */
+@media(max-width:900px){
+ .hero-title{font-size:clamp(28px,8.8vw,34px);line-height:1.18;margin-bottom:14px}
+ .hero-sub{font-size:17px;max-width:none;margin-bottom:24px}
+ #harga{padding-bottom:20px}
+ #harga + .section{padding-top:24px}
+}
+
 /* ── Area pills: static, pulse one by one in turn ── */
 @keyframes pillPulse{
  0%{box-shadow:0 0 0 0 rgba(155,140,201,.75);background:#d9cdf3}
@@ -323,7 +331,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
     <p class="hero-eyebrow" data-i18n="hero_eyebrow">Eco Premium Laundry</p>
 
     <h1 class="hero-title" data-i18n="hero_title">
-      24 Hour Express<br>Laundry, Ready Anytime You Are.
+      24 Hour Express Laundry,<br>Ready Anytime You Are.
     </h1>
 
     <p class="hero-sub" data-i18n="hero_sub">
@@ -792,7 +800,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         nav_cta: "Order Now",
         hero_rating: "on Trustpilot · 300+ Reviews",
         hero_eyebrow: "Eco Premium Laundry",
-        hero_title: "24 Hour Express<br>Laundry, Ready Anytime You Are.",
+        hero_title: "24 Hour Express Laundry,<br>Ready Anytime You Are.",
         hero_sub: "Laundry service with scheduled pickup, careful washing, and delivery arranged at a time confirmed with you.",
         hero_btn_wa: "Order via WhatsApp",
         hero_btn_pricing: "View Pricing →",
