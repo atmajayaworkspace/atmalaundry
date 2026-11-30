@@ -218,6 +218,32 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .hero-main{padding-top:240px}
 }
 
+/* ── Pricing section background photo (faded so cards stay readable) ── */
+#harga{background:
+ linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
+ url('pricing-bg.jpg') center/cover no-repeat,#fcf8f6}
+@media(min-width:901px){
+ #harga{background:
+  linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
+  url('pricing-bg-desktop.jpg') center/cover no-repeat,#fcf8f6}
+}
+
+/* ── "Why" cards on mobile: 4 simple cards in a 2x2 window ── */
+.m-only{display:none}
+@media(max-width:900px){
+ .kcard-title .d-only{display:none}
+ .kcard-title .m-only{display:inline}
+ .cards-5{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+ .cards-5 .kcard:nth-child(5){display:none}
+ .kcard{padding:18px 12px;gap:10px;border-radius:20px;align-items:center;justify-content:center;text-align:center}
+ .kcard>div:first-child{display:flex;flex-direction:column;align-items:center}
+ .kcard-icon{width:46px;height:46px;margin-bottom:10px}
+ .kcard-icon svg{width:22px;height:22px}
+ .kcard-title{font-size:15px;line-height:1.3;margin-bottom:0}
+ .kcard-desc{display:none}
+ .kcard-tag{align-self:center;font-size:11px;padding:4px 10px}
+}
+
 /* ── Mobile: smaller hero title + tighter gap after pricing ── */
 @media(max-width:900px){
  .hero-title,.sec-title{font-size:clamp(18px,5.7vw,34px);line-height:1.25}
@@ -575,7 +601,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
                 <rect x="1" y="3" width="15" height="13" rx="1"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle>
               </svg>
             </div>
-            <div class="kcard-title" data-i18n="w1_title">On-Demand Pickup</div>
+            <div class="kcard-title"><span class="d-only" data-i18n="w1_title">On-Demand Pickup</span><span class="m-only" data-i18n="w1m_title">Pickup &amp; Delivery</span></div>
             <div class="kcard-desc" data-i18n="w1_desc">Arrange a convenient laundry pickup through WhatsApp.</div>
           </div>
           <span class="kcard-tag" data-i18n="w1_tag">📲 Easy Booking</span>
@@ -862,6 +888,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         why_title: "Simple Service. Clear Process.",
         why_desc: "Know what is included, choose a processing time, and arrange pickup and delivery directly with our team.",
         w1_title: "On-Demand Pickup",
+        w1m_title: "Pickup &amp; Delivery",
         w1_desc: "Arrange a convenient laundry pickup through WhatsApp.",
         w1_tag: "📲 Easy Booking",
         w2_title: "Flexible Express Services",
@@ -973,6 +1000,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         why_title: "Layanan Praktis. Proses Jelas.",
         why_desc: "Ketahui detail layanan, pilih waktu pengerjaan yang sesuai, dan atur penjemputan serta pengantaran langsung dengan tim kami.",
         w1_title: "Penjemputan Sesuai Permintaan",
+        w1m_title: "Jemput &amp; Antar",
         w1_desc: "Atur jadwal penjemputan laundry dengan mudah melalui WhatsApp.",
         w1_tag: "📲 Booking Mudah",
         w2_title: "Layanan Express Fleksibel",
