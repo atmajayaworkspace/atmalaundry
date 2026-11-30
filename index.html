@@ -232,7 +232,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  #harga::before{
   top:280px; /* desktop */
   background:
-   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.45) 14%,rgba(252,248,246,.45) 86%,#fff 100%),
+   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.30) 14%,rgba(252,248,246,.30) 86%,#fff 100%),
    url('pricing-bg-desktop.jpg') center/cover no-repeat}
 }
 
@@ -391,6 +391,13 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .area-banner{padding:12px 14px;gap:10px;border-radius:14px;font-size:13px;line-height:1.5}
  .area-banner-icon{font-size:20px}
 }
+
+/* ── Nama paket (mobile): baris 1 = nama, baris 2 = durasi ── */
+@media(max-width:900px){
+ .paket-name .nl{display:block}
+ .paket .paket-name{font-size:18px;line-height:1.2}
+ .paket.best .paket-name .nl{color:var(--ink)!important}
+}
 </style>
 </head>
 <body>
@@ -490,7 +497,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         <div class="paket best reveal in" style="background-color: #FBF9F5; border: 2px solid rgba(26, 77, 46, 0.4); animation: borderPulse 3s infinite ease-in-out;">
           <div>
             <span class="paket-badge" data-i18n="badge_popular">MOST POPULAR</span>
-            <div class="paket-name" data-i18n="pkg0_name">Hyper Express 2–Hour</div>
+            <div class="paket-name" data-i18n="pkg0_name"><span class="nl">Hyper Express</span> <span class="nl">2–Hour</span></div>
             <p class="paket-desc" data-i18n="pkg0_desc">Our fastest laundry service, ideal when you need clean clothes in the shortest possible time.</p>
           </div>
           <div>
@@ -512,7 +519,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         <!-- 2. Ultra Express 3-Hour -->
         <div class="paket reveal in">
           <div>
-            <div class="paket-name" data-i18n="pkg1_name">Ultra Express 3–Hour</div>
+            <div class="paket-name" data-i18n="pkg1_name"><span class="nl">Ultra Express</span> <span class="nl">3–Hour</span></div>
             <p class="paket-desc" data-i18n="pkg1_desc">A fast and convenient option for fresh, clean clothes without a long wait.</p>
           </div>
           <div>
@@ -534,7 +541,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         <!-- 3. Express 6-Hour -->
         <div class="paket reveal in">
           <div>
-            <div class="paket-name" data-i18n="pkg2_name">Express 6–Hour</div>
+            <div class="paket-name" data-i18n="pkg2_name"><span class="nl">Express</span> <span class="nl">6–Hour</span></div>
             <p class="paket-desc" data-i18n="pkg2_desc">A practical choice for everyday laundry, combining efficient cleaning with careful garment handling.</p>
           </div>
           <div>
@@ -561,7 +568,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         <!-- 4. Express 12-Hour -->
         <div class="paket reveal in">
           <div>
-            <div class="paket-name" data-i18n="pkg3_name">Express 12–Hour</div>
+            <div class="paket-name" data-i18n="pkg3_name"><span class="nl">Express</span> <span class="nl">12–Hour</span></div>
             <p class="paket-desc" data-i18n="pkg3_desc">An affordable express option for regular laundry needs, keeping your clothes fresh, clean, and neatly finished.</p>
           </div>
           <div>
@@ -583,7 +590,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         <!-- 5. Premium Shoe Care -->
         <div class="paket reveal in" data-popup="shoe">
           <div>
-            <div class="paket-name" data-i18n="pkg4_name">Premium Shoe Care</div>
+            <div class="paket-name" data-i18n="pkg4_name"><span class="nl">Premium</span> <span class="nl">Shoe Care</span></div>
             <div class="paket-service" data-i18n="pkg4_time">Shoe Clean 6–12 Hour</div>
             <p class="paket-desc" data-i18n="pkg4_desc">Give your favorite shoes the care they deserve. We clean away everyday dirt and buildup while considering the specific needs of different shoe materials.</p>
           </div>
@@ -917,24 +924,24 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         pricing_title: "Laundry Services & Pricing",
         pricing_desc: "Choose the right service for your schedule. From ultra-fast cleaning to everyday express care, we make laundry simple with flexible turnaround times and <strong>free pickup &amp; delivery</strong> in our service areas.",
         badge_popular: "MOST POPULAR",
-        pkg0_name: "Hyper Express 2–Hour",
+        pkg0_name: "<span class='nl'>Hyper Express</span> <span class='nl'>2–Hour</span>",
         pkg0_desc: "Our fastest laundry service, ideal when you need clean clothes in the shortest possible time.",
         pkg0_b1: "Ready within: 2 hours after laundry check-in.",
         pkg0_b2: "Minimum order: 2 kg.",
-        pkg1_name: "Ultra Express 3–Hour",
+        pkg1_name: "<span class='nl'>Ultra Express</span> <span class='nl'>3–Hour</span>",
         pkg1_desc: "A fast and convenient option for fresh, clean clothes without a long wait.",
         pkg1_b1: "Ready within: 3 hours after laundry check-in.",
         pkg1_b2: "Minimum order: 2.2 kg.",
-        pkg2_name: "Express 6–Hour",
+        pkg2_name: "<span class='nl'>Express</span> <span class='nl'>6–Hour</span>",
         pkg2_desc: "A practical choice for everyday laundry, combining efficient cleaning with careful garment handling.",
         pkg2_b1: "Ready within: 6 hours after laundry check-in.",
         pkg2_b2: "Minimum order: 3 kg.",
-        pkg3_name: "Express 12–Hour",
+        pkg3_name: "<span class='nl'>Express</span> <span class='nl'>12–Hour</span>",
         pkg3_desc: "An affordable express option for regular laundry needs, keeping your clothes fresh, clean, and neatly finished.",
         pkg3_b1: "Ready within: 12 hours after laundry check-in.",
         pkg3_b2: "Minimum order: 3.9 kg.",
         pkg_pickup_note: "Pickup & delivery schedule confirmed separately via WhatsApp.",
-        pkg4_name: "Premium Shoe Care",
+        pkg4_name: "<span class='nl'>Premium</span> <span class='nl'>Shoe Care</span>",
         pkg4_time: "Shoe Clean 6–12 Hour",
         pkg4_desc: "Give your favorite shoes the care they deserve. We clean away everyday dirt and buildup while considering the specific needs of different shoe materials.",
         pkg4_b1: "Ready within: 6–12 hours.",
@@ -1029,24 +1036,24 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         pricing_title: "Layanan & Harga Laundry",
         pricing_desc: "Pilih layanan yang tepat sesuai jadwal Anda. Dari pencucian super cepat hingga layanan express harian, kami mempermudah urusan laundry dengan waktu pengerjaan fleksibel serta <strong>antar-jemput gratis</strong> di area layanan kami.",
         badge_popular: "MOST POPULAR",
-        pkg0_name: "Hyper Express 2–Hour",
+        pkg0_name: "<span class='nl'>Hyper Express</span> <span class='nl'>2–Hour</span>",
         pkg0_desc: "Layanan laundry tercepat kami, ideal saat Anda membutuhkan pakaian bersih dalam waktu sesingkat mungkin.",
         pkg0_b1: "Selesai dalam: 2 jam setelah laundry diterima (check-in).",
         pkg0_b2: "Minimum order: 2 kg.",
-        pkg1_name: "Ultra Express 3–Hour",
+        pkg1_name: "<span class='nl'>Ultra Express</span> <span class='nl'>3–Hour</span>",
         pkg1_desc: "Pilihan cepat dan praktis untuk pakaian bersih dan segar tanpa menunggu lama.",
         pkg1_b1: "Selesai dalam: 3 jam setelah laundry diterima (check-in).",
         pkg1_b2: "Minimum order: 2.2 kg.",
-        pkg2_name: "Express 6–Hour",
+        pkg2_name: "<span class='nl'>Express</span> <span class='nl'>6–Hour</span>",
         pkg2_desc: "Pilihan tepat untuk kebutuhan laundry sehari-hari, memadukan pembersihan efisien dengan penanganan pakaian yang teliti.",
         pkg2_b1: "Selesai dalam: 6 jam setelah laundry diterima (check-in).",
         pkg2_b2: "Minimum order: 3 kg.",
-        pkg3_name: "Express 12–Hour",
+        pkg3_name: "<span class='nl'>Express</span> <span class='nl'>12–Hour</span>",
         pkg3_desc: "Pilihan express terjangkau untuk kebutuhan cuci rutin, menjaga pakaian tetap segar, bersih, dan rapi.",
         pkg3_b1: "Selesai dalam: 12 jam setelah laundry diterima (check-in).",
         pkg3_b2: "Minimum order: 3.9 kg.",
         pkg_pickup_note: "Jadwal penjemputan & pengantaran dikonfirmasi terpisah melalui WhatsApp.",
-        pkg4_name: "Premium Shoe Care",
+        pkg4_name: "<span class='nl'>Premium</span> <span class='nl'>Shoe Care</span>",
         pkg4_time: "Shoe Clean 6–12 Hour",
         pkg4_desc: "Berikan perawatan terbaik untuk sepatu favorit Anda. Kami membersihkan kotoran harian secara menyeluruh dengan menyesuaikan karakteristik tiap bahan sepatu.",
         pkg4_b1: "Selesai dalam: 6–12 jam.",
@@ -1321,7 +1328,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       setInterval(() => {
         if (!mq.matches || Date.now() < pausedUntil) return;
         goTo((idx + 1) % cards.length);
-      }, 2000);
+      }, 2500);
     })();
   </script>
 
