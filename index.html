@@ -218,14 +218,22 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .hero-main{padding-top:240px}
 }
 
-/* ── Pricing section background photo (faded so cards stay readable) ── */
-#harga{background:
- linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
- url('pricing-bg.jpg') center/cover no-repeat,#fcf8f6}
-@media(min-width:901px){
- #harga{background:
+/* ── Pricing section background photo: hanya di area kartu, judul tetap bersih ── */
+#harga{position:relative;background:#fcf8f6;overflow:hidden}
+#harga::before{
+ content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;
+ top:260px; /* mobile: foto mulai di bawah judul + deskripsi (atur angka ini kalau perlu) */
+ background:
   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
-  url('pricing-bg-desktop.jpg') center/cover no-repeat,#fcf8f6}
+  url('pricing-bg.jpg') center/cover no-repeat;
+ pointer-events:none}
+#harga .wrap{position:relative;z-index:1}
+@media(min-width:901px){
+ #harga::before{
+  top:280px; /* desktop */
+  background:
+   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
+   url('pricing-bg-desktop.jpg') center/cover no-repeat}
 }
 
 /* ── "Why" cards on mobile: 4 simple cards in a 2x2 window ── */
