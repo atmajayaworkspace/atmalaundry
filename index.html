@@ -224,7 +224,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;
  top:260px; /* mobile: foto mulai di bawah judul + deskripsi (atur angka ini kalau perlu) */
  background:
-  linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.60) 14%,rgba(252,248,246,.60) 86%,#fff 100%),
+  linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
   url('pricing-bg.jpg') center/cover no-repeat;
  pointer-events:none}
 #harga .wrap{position:relative;z-index:1}
@@ -232,7 +232,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  #harga::before{
   top:280px; /* desktop */
   background:
-   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.86) 14%,rgba(252,248,246,.86) 86%,#fff 100%),
+   linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.60) 14%,rgba(252,248,246,.60) 86%,#fff 100%),
    url('pricing-bg-desktop.jpg') center/cover no-repeat}
 }
 
@@ -321,6 +321,25 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .paket.best .paket-name{color:var(--ink)!important}
  .paket.best .paket-price,.paket.best .paket-more{color:var(--pri-d)!important}
  .paket.best .paket-price small,.paket.best .paket-min{color:var(--muted)!important}
+}
+
+/* ── How It Works (mobile): kartu diperkecil + foto driver di belakang ── */
+@media(max-width:900px){
+ #cara-pesan{position:relative;overflow:hidden;padding-bottom:40px}
+ #cara-pesan::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;top:150px;z-index:0;
+  background:
+   linear-gradient(to bottom,#ece6f7 0%,rgba(236,230,247,.25) 18%,rgba(236,230,247,.1) 80%,#ece6f7 100%),
+   url('driver-bg.jpg') center 30%/cover no-repeat;
+  pointer-events:none}
+ #cara-pesan .wrap{position:relative;z-index:1}
+ #cara-pesan .sec-desc{margin-bottom:28px}
+ .steps-row{gap:10px}
+ .step{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+ .step-circle{width:34px;height:34px;font-size:13px;margin:0 auto 6px}
+ .step-title{font-size:15px;margin-bottom:2px}
+ .step-desc{font-size:12.5px;line-height:1.45}
+ #cara-pesan .center[style]{margin-top:24px!important}
 }
 </style>
 </head>
