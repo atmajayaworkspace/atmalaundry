@@ -121,6 +121,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 .step-circle{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
 .step-title{font-size:19px;font-weight:600;margin-bottom:6px}.step-desc{font-size:14.5px;color:var(--muted)}
 /* areas */
+.area-map{margin-bottom:28px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #9b8cc933;line-height:0}.area-map img{width:100%;height:auto;display:block}
 .area-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px}
 .area-card{background:#ffffff26;border:1px solid #ffffff40;border-radius:20px;padding:20px 12px;text-align:center}
 .area-em{font-size:28px;display:block;margin-bottom:6px}
@@ -316,6 +317,8 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .split-sec{gap:28px}
  .paket-more{display:block;font-size:12px;font-weight:600;color:var(--pri-d)}
  .paket-min{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:-2px}
+ /* other cards: purple border, no pulse */
+ .paket:not(.best){border:2px solid var(--pri)!important;animation:none!important}
  /* Most Popular card: white, purple border with a soft pulsing ring */
  .paket.best{position:relative;z-index:1;background:#fff!important;border:2px solid var(--pri)!important;animation:pkPulse 1.4s ease-out infinite!important}
  .paket.best .paket-name{color:var(--ink)!important}
@@ -801,32 +804,8 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         </p>
       </div>
 
-      <div class="area-grid reveal in">
-        <div class="area-card">
-          <span class="area-em">🏝️</span>
-          <div class="area-nm">Jimbaran</div>
-          <div class="area-sub">Kedonganan & GWK</div>
-        </div>
-        <div class="area-card">
-          <span class="area-em">🏨</span>
-          <div class="area-nm">Nusa Dua</div>
-          <div class="area-sub">ITDC & Tanjung Benoa</div>
-        </div>
-        <div class="area-card">
-          <span class="area-em">🏄</span>
-          <div class="area-nm">Uluwatu</div>
-          <div class="area-sub">Pecatu & Padang Padang</div>
-        </div>
-        <div class="area-card">
-          <span class="area-em">🌴</span>
-          <div class="area-nm">Ungasan</div>
-          <div class="area-sub">Pandawa & Melasti</div>
-        </div>
-        <div class="area-card">
-          <span class="area-em">🌅</span>
-          <div class="area-nm">Balangan</div>
-          <div class="area-sub">Dreamland & Bingin</div>
-        </div>
+      <div class="area-map reveal in">
+        <img src="service-map.jpg" alt="Dewata Clean service area map – Jimbaran, Nusa Dua, Uluwatu, Ungasan, Pecatu" loading="lazy" width="1200" height="612">
       </div>
 
       <div class="area-banner reveal in">
