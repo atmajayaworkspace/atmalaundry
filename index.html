@@ -1110,6 +1110,16 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 
     let currentLang = 'en';
 
+    // Ad source tag (from ?src=c1 / ?src=c2), shown as a small emoji in WhatsApp messages
+    const REF_EMOJI = { C1: '🌴', C2: '🌊' };
+    let refTag = '';
+    try {
+      const s = new URLSearchParams(location.search).get('src');
+      if (s) sessionStorage.setItem('adRef', s.replace(/[^a-z0-9]/gi, '').slice(0, 8).toUpperCase());
+      const r = sessionStorage.getItem('adRef');
+      if (r && REF_EMOJI[r]) refTag = ' ' + REF_EMOJI[r];
+    } catch (e) {}
+
     const reviewsData = {
       en: [
         { text: "“My clothes feel so soft and smell fresh after washing, with no leftover detergent smell. Will definitely keep using Dewata Clean!”", author: "Rian S.", tag: "Verified Buyer" },
@@ -1162,7 +1172,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       const msgIdGeneral = "Halo Dewata Clean, saya ingin tanya layanan laundry";
 
       const msgGen = currentLang === 'en' ? msgEnGeneral : msgIdGeneral;
-      const encodedGen = encodeURIComponent(msgGen);
+      const encodedGen = encodeURIComponent(msgGen + refTag);
 
       document.getElementById('floating-wa-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
       document.getElementById('nav-cta-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
@@ -1175,7 +1185,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         const pkgText = currentLang === 'en' ? btn.getAttribute('data-pkg-en') : btn.getAttribute('data-pkg-id');
         const prefix = currentLang === 'en' ? "Hello Dewata Clean, I would like to order " : "Halo Dewata Clean, saya ingin order ";
         const suffix = currentLang === 'en' ? ". Please inform me for pickup schedule." : ". Mohon informasi untuk jadwal penjemputan.";
-        const fullMsg = encodeURIComponent(prefix + pkgText + suffix);
+        const fullMsg = encodeURIComponent(prefix + pkgText + suffix + refTag);
         btn.href = `https://wa.me/6285641319920?text=${fullMsg}`;
       });
 
