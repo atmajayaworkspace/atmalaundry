@@ -407,6 +407,13 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 .floating-cs:hover{transform:translateY(-2px) scale(1.04)}
 .floating-cs::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--wa);border:2px solid #fff}
 @media(max-width:520px){.floating-cs{width:52px;height:52px;right:24px;bottom:88px}}
+
+/* ── Shoe popup: catatan gratis 1 km, border ungu + pulse ── */
+@keyframes noteGlow{
+ 0%{box-shadow:0 0 0 0 rgba(123,107,176,.55);border-color:var(--pri-d)}
+ 70%{box-shadow:0 0 0 9px rgba(123,107,176,0);border-color:var(--pri)}
+ 100%{box-shadow:0 0 0 0 rgba(123,107,176,0);border-color:var(--pri-d)}}
+.pk-sheet.pk-shoe .paket-note{border:2px solid var(--pri);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.7);color:var(--ink);animation:noteGlow 1.8s ease-out infinite}
 </style>
 </head>
 <body>
@@ -615,7 +622,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
               <li><span class="b-dot">•</span><span data-i18n="pkg4_b4">Gentle care for delicate materials.</span></li>
               <li><span class="b-dot">•</span><span data-i18n="pkg4_b5">Final cleaning and condition check.</span></li>
             </ul>
-            <p class="paket-note" data-i18n="pkg4_note">Contact us via WhatsApp for pickup and delivery arrangements.</p>
+            <p class="paket-note" data-i18n="pkg4_note">Free pickup &amp; delivery within 1 km. Beyond 1 km, an additional delivery fee applies — contact us via WhatsApp.</p>
             <a href="#" class="btn-order-paket pkg-order-btn" data-pkg-en="Premium Shoe Care (6-12 Hours) - Rp 60.000/pair" data-pkg-id="Premium Shoe Care (6-12 Jam) - Rp 60.000/pasang">
               <span data-i18n="order_service_btn">Order This Service</span>
             </a>
@@ -936,7 +943,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         pkg4_b3: "Detailed upper and sole cleaning.",
         pkg4_b4: "Gentle care for delicate materials.",
         pkg4_b5: "Final cleaning and condition check.",
-        pkg4_note: "Contact us via WhatsApp for pickup and delivery arrangements.",
+        pkg4_note: "Free pickup &amp; delivery within 1 km. Beyond 1 km, an additional delivery fee applies — contact us via WhatsApp.",
         per_kg: "/ kg",
         per_pair: "/ Pair",
         order_btn: "Order This Package",
@@ -1048,7 +1055,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         pkg4_b3: "Pembersihan detail pada bagian upper dan sol.",
         pkg4_b4: "Perawatan lembut untuk bahan sepatu yang sensitif.",
         pkg4_b5: "Pembersihan akhir dan pengecekan kondisi sepatu.",
-        pkg4_note: "Hubungi kami via WhatsApp untuk pengaturan penjemputan dan pengantaran.",
+        pkg4_note: "Gratis antar-jemput dalam radius 1 km. Di atas 1 km dikenakan biaya pengantaran tambahan — hubungi kami via WhatsApp.",
         per_kg: "/ kg",
         per_pair: "/ Pasang",
         order_btn: "Order Paket Ini",
