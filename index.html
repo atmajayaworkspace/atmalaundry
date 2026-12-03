@@ -401,6 +401,12 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  .paket .paket-name{font-size:18px;line-height:1.2}
  .paket.best .paket-name .nl{color:var(--ink)!important}
 }
+
+/* ── Customer-service avatar above floating WhatsApp ── */
+.floating-cs{position:fixed;right:24px;bottom:84px;z-index:998;width:48px;height:48px;border-radius:50%;background:#fff url('cs-avatar.jpg') center/cover no-repeat;border:2px solid #fff;box-shadow:0 8px 22px rgba(123,107,176,.55);display:block;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.floating-cs:hover{transform:translateY(-2px) scale(1.04)}
+.floating-cs::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--wa);border:2px solid #fff}
+@media(max-width:520px){.floating-cs{width:52px;height:52px;right:24px;bottom:88px}}
 </style>
 </head>
 <body>
@@ -412,6 +418,8 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
     </svg>
     <span id="floating-wa-text">Order Now</span>
   </a>
+
+  <a href="#" id="floating-cs-link" target="_blank" rel="noopener" class="floating-cs" aria-label="Chat with our customer service on WhatsApp"></a>
 
   <!-- ═══════════════ NAVBAR ═══════════════ -->
   <nav class="nav scrolled" id="nav">
@@ -1175,6 +1183,7 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       const encodedGen = encodeURIComponent(msgGen + refTag);
 
       document.getElementById('floating-wa-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
+      document.getElementById('floating-cs-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
       document.getElementById('nav-cta-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
       document.getElementById('hero-wa-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
       document.getElementById('family-wa-link').href = `https://wa.me/6285641319920?text=${encodedGen}`;
