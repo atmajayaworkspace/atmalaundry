@@ -414,6 +414,24 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
  70%{box-shadow:0 0 0 9px rgba(123,107,176,0);border-color:var(--pri)}
  100%{box-shadow:0 0 0 0 rgba(123,107,176,0);border-color:var(--pri-d)}}
 .pk-sheet.pk-shoe .paket-note{border:2px solid var(--pri);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.7);color:var(--ink);animation:noteGlow 1.8s ease-out infinite}
+
+/* ── Hero service-area box: pale card, icon pills, one-by-one pulse ── */
+.hero-areas-box{background:rgba(246,242,251,.96);border-radius:28px;padding:20px 18px 18px;max-width:520px;box-shadow:0 8px 24px rgba(123,107,176,.12)}
+.hero-areas-eyebrow{margin-bottom:6px;font-size:12px}
+.hero-areas-text{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:14px;text-shadow:none}
+.hero-areas-box .hero-areas{gap:10px;margin-bottom:16px}
+.hero-areas-box .hero-areas .area-pill{background:var(--pale);border:0;border-radius:99px;padding:9px 16px;font-size:15px;font-weight:500;gap:8px;color:var(--pri-d)}
+.hero-areas-box .pin-ic{width:16px;height:16px;flex:none;color:var(--muted)}
+.hero-areas-link{display:inline-block;color:var(--pri-d);font-weight:500;font-size:15px}
+.hero-areas-link:hover{text-decoration:underline}
+@keyframes pillPulseC{
+ 0%{box-shadow:0 0 0 0 rgba(155,140,201,.8);background:#d9cdf3}
+ 16%{box-shadow:0 0 0 9px rgba(155,140,201,0);background:var(--pale)}
+ 100%{box-shadow:0 0 0 0 rgba(155,140,201,0);background:var(--pale)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-areas-box .hero-areas .area-pill{animation-name:pillPulseC}
+}
+@media(max-width:900px){.hero-areas-box{max-width:none}.hero-areas-box .hero-areas .area-pill{font-size:14px;padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -484,13 +502,18 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
       </a>
     </div>
 
-    <div class="hero-areas">
-      <div class="area-pill"><span class="dot"></span>Jimbaran</div>
-      <div class="area-pill"><span class="dot"></span>Nusa Dua</div>
-      <div class="area-pill"><span class="dot"></span>Uluwatu</div>
-      <div class="area-pill"><span class="dot"></span>Ungasan</div>
-      <div class="area-pill"><span class="dot"></span>Pecatu</div>
-      <div class="area-pill"><span class="dot"></span>South Kuta</div>
+    <div class="hero-areas-box">
+      <p class="eyebrow hero-areas-eyebrow" data-i18n="hero_area_eyebrow">Our Service Area</p>
+      <p class="hero-areas-text" data-i18n="hero_area_text">We make laundry day easier with convenient pickup and delivery across South Bali.</p>
+      <div class="hero-areas">
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>Jimbaran</div>
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>Nusa Dua</div>
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>Uluwatu</div>
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>Ungasan</div>
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>Pecatu</div>
+        <div class="area-pill"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg>South Kuta</div>
+      </div>
+      <a href="#area" class="hero-areas-link" data-i18n="hero_area_link">Check pickup availability →</a>
     </div>
 
     </div><div class="hero-art" aria-hidden="true"></div><div class="hero-scroll">
@@ -912,6 +935,9 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         hero_btn_wa: "Order via WhatsApp",
         hero_btn_pricing: "View Pricing →",
         scroll_text: "Scroll",
+        hero_area_eyebrow: "Our Service Area",
+        hero_area_text: "We make laundry day easier with convenient pickup and delivery across South Bali.",
+        hero_area_link: "Check pickup availability →",
 
         /* 02 · PRICING */
         pricing_eyebrow: "Pricing List",
@@ -1024,6 +1050,9 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
         hero_btn_wa: "Pesan via WhatsApp",
         hero_btn_pricing: "Lihat Harga →",
         scroll_text: "Scroll",
+        hero_area_eyebrow: "Area Layanan Kami",
+        hero_area_text: "Kami mempermudah laundry harian Anda dengan penjemputan dan pengantaran di seluruh Bali Selatan.",
+        hero_area_link: "Cek ketersediaan penjemputan →",
 
         /* 02 · PRICING */
         pricing_eyebrow: "Daftar Harga",
