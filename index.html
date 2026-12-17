@@ -1163,8 +1163,9 @@ a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%}
 
     let currentLang = 'en';
 
-    // Ad source tag (from ?src=c1 / ?src=c2), shown as a small emoji in WhatsApp messages
-    const REF_EMOJI = { C1: '🌴', C2: '🌊' };
+    // Ad source tag (from ?src=c1 / c2 / c3 / c4), shown as a small emoji in WhatsApp messages
+    // C1 🌴 Campaign #1 | C2 🌊 Campaign #2 | C3 🌙 Campaign #3 (24 jam) | C4 ☀️ Campaign #4 (terjadwal)
+    const REF_EMOJI = { C1: '🌴', C2: '🌊', C3: '🌙', C4: '☀️' };
     let refTag = '';
     try {
       const s = new URLSearchParams(location.search).get('src');
